@@ -287,7 +287,19 @@ a { color: inherit; }
   opacity: 0.65;
 }
 
-.hero-tag { margin-top: clamp(2.5rem, 7vh, 5rem); }
+.hero-portfolio {
+  margin-top: clamp(1.5rem, 4vh, 2.4rem);
+  font-size: 0.82rem;
+  letter-spacing: 0.08em;
+}
+.hero-portfolio a {
+  color: var(--ink);
+  text-decoration: none;
+  border-bottom: 1px solid var(--hair);
+  padding-bottom: 2px;
+  transition: border-color 0.25s ease;
+}
+.hero-portfolio a:hover { border-color: var(--ink); }
 
 /* ---------- sections ---------- */
 
