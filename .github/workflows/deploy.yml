@@ -1,0 +1,34 @@
+name: Deploy to Hetzner
+
+# Publishes the site to Hetzner Webhosting over FTPS (into public_html)
+# on every push to `web`. This is the push-to-deploy replacement for the
+# old cPanel git version control: git push -> GitHub Actions -> Hetzner.
+on:
+  push:
+    branches: [ web ]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Deploy via FTPS
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.HETZNER_FTP_SERVER }}
+          username: ${{ secrets.HETZNER_FTP_USER }}
+          password: ${{ secrets.HETZNER_FTP_PASSWORD }}
+          protocol: ftps
+          port: 21
+          local-dir: ./
+          server-dir: ./public_html/
+          # never upload repo/dev files to the web root
+          exclude: |
+            **/.git*
+            **/.git*/**
+            **/.github/**
+            **/node_modules/**
+            **/*.md
